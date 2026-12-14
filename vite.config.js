@@ -12,7 +12,9 @@ export default defineConfig({
         main: `${root}/index.html`,
         robotique: `${root}/project-robotiquevf.html`,
         cloudvision: `${root}/project-cloudvisionf.html`,
-        iotMqtt: `${root}/project-iot-mqtt.html`
+        iotMqtt: `${root}/project-iot-mqtt.html`,
+        feedme: `${root}/project-feedme.html`,
+        cifar10: `${root}/project-cifar10.html`
       }
     }
   }

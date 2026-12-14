@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeedMe — Fiche projet</title>
+    <style>
+      body { margin: 0; background: #101112; color: #ededec; font-family: Arial, Helvetica, sans-serif; }
+      .page { max-width: 980px; margin: 0 auto; padding: 80px 24px 120px; }
+      .back { display: inline-block; margin-bottom: 28px; color: #a5a7a3; text-decoration: none; }
+      .card { border: 1px solid #d7d2c7; background: #17191b; padding: 32px; }
+      h1 { margin: 0 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 6vw, 64px); font-weight: 500; }
+      h2 { margin: 28px 0 12px; font-size: 24px; color: #ededec; }
+      p, li { color: #a5a7a3; line-height: 1.8; }
+      ul { margin: 0 0 0 20px; padding: 0; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 18px; }
+      .meta span { border: 1px solid rgba(237,237,236,.2); padding: 8px 10px; font: 10px "Courier New", Courier, monospace; color: #c7c9c4; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 22px; }
+      .block { border: 1px solid rgba(237,237,236,.18); background: rgba(255,255,255,.02); padding: 22px 20px; }
+      .eyebrow { font: 11px "Courier New", Courier, monospace; color: #a5a7a3; letter-spacing: .08em; text-transform: uppercase; }
+      
+      @media (max-width: 640px) {
+        .page { padding: 60px 18px 80px; }
+        .card { padding: 24px 18px; }
+        .back { margin-bottom: 20px; font-size: 14px; }
+        h1 { font-size: clamp(28px, 8vw, 48px); margin-bottom: 14px; }
+        h2 { font-size: 18px; margin: 20px 0 10px; }
+        p, li { font-size: 14px; }
+        .meta { gap: 6px; margin: 18px 0 14px; }
+        .meta span { padding: 6px 8px; font-size: 9px; }
+        .grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+        .block { padding: 16px 14px; }
+      }
+      
+      @media (max-width: 420px) {
+        .page { padding: 50px 12px 60px; }
+        .card { padding: 18px 14px; }
+        .back { margin-bottom: 16px; }
+        h1 { font-size: clamp(24px, 7vw, 36px); }
+        h2 { font-size: 16px; }
+        p, li { font-size: 13px; line-height: 1.6; }
+        ul { margin: 0 0 0 16px; }
+        .meta span { padding: 5px 7px; font-size: 8px; }
+        .grid { gap: 12px; }
+        .block { padding: 12px 10px; }
+        .eyebrow { font-size: 9px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <a class="back" href="/">← Retour au portfolio</a>
+      <div class="card">
+        <p class="eyebrow">CHATBOT · GÉOLOCALISATION</p>
+        <h1>FeedMe</h1>
+        <p>FeedMe est un chatbot qui aide à trouver un restaurant à proximité. L’utilisateur exprime ses envies en langage naturel, et l’application propose des restaurants autour de sa position ou d’une adresse donnée. Projet fil rouge réalisé en équipe de trois.</p>
+        <div class="meta"><span>Next.js</span><span>TypeScript</span><span>FastAPI</span><span>Python</span><span>MongoDB</span><span>Gemini</span><span>OpenStreetMap</span><span>Overpass</span><span>Docker</span><span>GitHub Actions</span></div>
+        <div class="grid"><div class="block"><h2>Contexte</h2><p>Projet fil rouge d’une application web fullstack avec recommandations assistées par IA, développé à trois. </p></div><div class="block"><h2>Objectif</h2><p>Permettre de trouver un restaurant adapté à ses critères (type de cuisine, budget, préférences) sans parcourir une carte, en discutant simplement avec un assistant.</p></div></div>
+        <h2>Fonctionnalités</h2><ul><li>Chatbot branché sur Gemini : l’IA extrait les critères de la demande via function calling.</li><li>Recherche de restaurants via OpenStreetMap / Overpass, autour de la géolocalisation ou d’une adresse (géocodage Nominatim).</li><li>Carte interactive et rayon de recherche réglable dans le profil (1 000 m par défaut).</li><li>Authentification : inscription, connexion, JWT en cookie HttpOnly, mots de passe hashés avec Argon2.</li><li>Prix, menus et avis affichés uniquement quand une source les fournit, jamais déduits ou inventés.</li></ul><h2>Architecture</h2><p>Le frontend Next.js communique avec un backend FastAPI via une API REST versionnée (<code>/api/v1</code>). Le backend valide le message, demande à Gemini d’extraire les critères, contrôle ce JSON avec un schéma Pydantic, interroge OpenStreetMap, puis demande à Gemini de formuler la réponse à partir de résultats réels. Les restaurants viennent donc uniquement d’OSM, jamais de l’IA. MongoDB stocke les comptes et préférences.</p><h2>Qualité et livraison</h2><ul><li>Validation stricte des entrées et gestion centralisée des erreurs, sans fuite de détails techniques.</li><li>Limitation des requêtes d’inscription et de connexion.</li><li>Stack complète lancée avec Docker Compose (frontend, backend, MongoDB) et healthchecks.</li><li>Tests backend (pytest) et frontend (Vitest), lint, et workflows GitHub Actions avec publication d’images sur GHCR.</li></ul><h2>État du projet</h2><p>Le projet est un MVP en cours d’avancement : l’historique des conversations n’est pas encore sauvegardé en base et la réinitialisation de mot de passe n’est pas implémentée.</p>
+        <h2>Code source</h2>
+        <p><a href="https://github.com/gregoiremrcr/FeedMe" target="_blank" rel="noreferrer" style="color:#6fa6c9">https://github.com/gregoiremrcr/FeedMe ↗</a></p>
+      </div>
+    </div>
+  </body>
+</html>

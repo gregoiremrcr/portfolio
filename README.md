@@ -6,6 +6,8 @@ Portfolio personnel construit avec React, Vite et CSS.
 
 - [CloudVisionF](https://github.com/gregoiremrcr/cloudvisionF)
 - [IoT / MQTT](https://github.com/gregoiremrcr/iot-mqtt)
+- [FeedMe](https://github.com/gregoiremrcr/FeedMe)
+- [CIFAR-10 : MLP, CNN, ResNet18](https://github.com/gregoiremrcr/apprentissage-supervis-)
 
 ## Lancer le projet
 

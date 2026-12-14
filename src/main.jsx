@@ -42,16 +42,40 @@ const projects = [
     detailHref: "./project-iot-mqtt.html",
     featured: true,
     visual: "iot"
+  },
+  {
+    number: "04",
+    title: "FeedMe",
+    eyebrow: "CHATBOT · GÉOLOCALISATION",
+    description:
+      "Projet fil rouge réalisé en équipe de trois : un chatbot qui aide à trouver un restaurant près de sa position ou d’une adresse. Gemini comprend la demande, le backend FastAPI interroge OpenStreetMap / Overpass et les réponses de l’IA sont validées par Pydantic avant d’être utilisées. Les restaurants proviennent uniquement d’OSM, jamais de l’IA.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "Python", "MongoDB", "Gemini", "OpenStreetMap", "Docker", "GitHub Actions"],
+    github: "https://github.com/gregoiremrcr/FeedMe",
+    detailHref: "./project-feedme.html",
+    featured: true,
+    visual: "chat"
+  },
+  {
+    number: "05",
+    title: "CIFAR-10",
+    eyebrow: "IA · DEEP LEARNING",
+    description:
+      "Comparaison de trois architectures PyTorch pour classer les 10 classes de CIFAR-10 : un MLP, un CNN à trois blocs convolutionnels et un ResNet18 pré-entraîné sur ImageNet (transfer learning puis fine-tuning). Entraînement, évaluation sur jeu de test et suivi des métriques avec TensorBoard.",
+    stack: ["Python", "PyTorch", "torchvision", "MLP", "CNN", "ResNet18", "Transfer learning", "TensorBoard"],
+    github: "https://github.com/gregoiremrcr/apprentissage-supervis-",
+    detailHref: "./project-cifar10.html",
+    featured: true,
+    visual: "ml"
   }
 ];
 
 const skills = [
   ["Innovation digitale", "Produits numériques · IA · robotique · objets connectés"],
-  ["Frontend", "React · TypeScript · JavaScript · HTML · CSS"],
-  ["Backend", "Python · Flask · Node.js · APIs REST"],
-  ["IA & Vision", "OpenAI API · Computer Vision · OCR · traitement d’images"],
+  ["Frontend", "React · Next.js · TypeScript · JavaScript · HTML · CSS"],
+  ["Backend", "Python · FastAPI · Flask · Node.js · APIs REST"],
+  ["IA & Vision", "PyTorch · CNN · ResNet · OpenAI API · Gemini · OCR · traitement d’images"],
   ["Data", "MongoDB · MySQL · SQL · gestion de données"],
-  ["Systèmes", "MQTT · WebSocket · Docker · Git · GitHub"]
+  ["Systèmes", "MQTT · WebSocket · Docker · GitHub Actions · Git · GitHub"]
 ];
 
 function App() {
@@ -150,10 +174,10 @@ function App() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">TRAVAUX SÉLECTIONNÉS</p>
-              <h2>Trois projets.<br /><span>Trois situations d'apprentissage.</span></h2>
+              <h2>Cinq projets.<br /><span>Cinq situations d'apprentissage.</span></h2>
             </div>
             <p className="section-intro">
-              Des projets qui couvrent l’IA, le web, les systèmes connectés et la robotique autonome.
+              Des projets qui couvrent l’IA, le deep learning, le web fullstack, les systèmes connectés et la robotique autonome.
             </p>
           </div>
 
@@ -318,6 +342,41 @@ function ProjectVisual({ type }) {
           src="/robotique-vf.jpg"
           alt="RobotiqueVF robot prototype"
         />
+      </div>
+    );
+  }
+
+  if (type === "chat") {
+    return (
+      <div className="chat-ui">
+        <div className="chat-header"><span>FEEDME · ASSISTANT</span><b>● 1 000 m</b></div>
+        <div className="chat-thread">
+          <p className="bubble bubble--user">Une pizzeria pas chère près de moi ?</p>
+          <p className="bubble bubble--bot">J’ai trouvé 3 restaurants autour de toi, d’après OpenStreetMap.</p>
+        </div>
+        <div className="chat-results">
+          <div><small>01</small><b>Pizzeria</b></div>
+          <div><small>02</small><b>Trattoria</b></div>
+          <div><small>03</small><b>Pizza à emporter</b></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (type === "ml") {
+    return (
+      <div className="ml-ui">
+        <div className="ml-header"><span>CIFAR-10 · 10 CLASSES</span><b>● PYTORCH</b></div>
+        <div className="ml-bars">
+          {[["MLP", 52], ["CNN", 75], ["ResNet18", 73]].map(([name, value]) => (
+            <div className="ml-bar" key={name}>
+              <i style={{ "--v": `${value}%` }} />
+              <b>{value}%</b>
+              <small>{name}</small>
+            </div>
+          ))}
+        </div>
+        <small className="ml-note">précision en validation · ≈ lecture TensorBoard</small>
       </div>
     );
   }

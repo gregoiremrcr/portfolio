@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CIFAR-10 : MLP, CNN, ResNet18 — Fiche projet</title>
+    <style>
+      body { margin: 0; background: #101112; color: #ededec; font-family: Arial, Helvetica, sans-serif; }
+      .page { max-width: 980px; margin: 0 auto; padding: 80px 24px 120px; }
+      .back { display: inline-block; margin-bottom: 28px; color: #a5a7a3; text-decoration: none; }
+      .card { border: 1px solid #d7d2c7; background: #17191b; padding: 32px; }
+      h1 { margin: 0 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 6vw, 64px); font-weight: 500; }
+      h2 { margin: 28px 0 12px; font-size: 24px; color: #ededec; }
+      p, li { color: #a5a7a3; line-height: 1.8; }
+      ul { margin: 0 0 0 20px; padding: 0; }
+      .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 18px; }
+      .meta span { border: 1px solid rgba(237,237,236,.2); padding: 8px 10px; font: 10px "Courier New", Courier, monospace; color: #c7c9c4; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 22px; }
+      .block { border: 1px solid rgba(237,237,236,.18); background: rgba(255,255,255,.02); padding: 22px 20px; }
+      .eyebrow { font: 11px "Courier New", Courier, monospace; color: #a5a7a3; letter-spacing: .08em; text-transform: uppercase; }
+      
+      @media (max-width: 640px) {
+        .page { padding: 60px 18px 80px; }
+        .card { padding: 24px 18px; }
+        .back { margin-bottom: 20px; font-size: 14px; }
+        h1 { font-size: clamp(28px, 8vw, 48px); margin-bottom: 14px; }
+        h2 { font-size: 18px; margin: 20px 0 10px; }
+        p, li { font-size: 14px; }
+        .meta { gap: 6px; margin: 18px 0 14px; }
+        .meta span { padding: 6px 8px; font-size: 9px; }
+        .grid { grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+        .block { padding: 16px 14px; }
+      }
+      
+      @media (max-width: 420px) {
+        .page { padding: 50px 12px 60px; }
+        .card { padding: 18px 14px; }
+        .back { margin-bottom: 16px; }
+        h1 { font-size: clamp(24px, 7vw, 36px); }
+        h2 { font-size: 16px; }
+        p, li { font-size: 13px; line-height: 1.6; }
+        ul { margin: 0 0 0 16px; }
+        .meta span { padding: 5px 7px; font-size: 8px; }
+        .grid { gap: 12px; }
+        .block { padding: 12px 10px; }
+        .eyebrow { font-size: 9px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <a class="back" href="/">← Retour au portfolio</a>
+      <div class="card">
+        <p class="eyebrow">IA · DEEP LEARNING</p>
+        <h1>CIFAR-10 : MLP, CNN, ResNet18</h1>
+        <p>Projet de deep learning qui compare trois architectures PyTorch pour classer les 10 classes du dataset CIFAR-10 (avion, automobile, oiseau, chat, cerf, chien, grenouille, cheval, bateau, camion).</p>
+        <div class="meta"><span>Python</span><span>PyTorch</span><span>torchvision</span><span>MLP</span><span>CNN</span><span>ResNet18</span><span>Transfer learning</span><span>TensorBoard</span></div>
+        <div class="grid"><div class="block"><h2>Contexte</h2><p>CIFAR-10 contient 60 000 images couleur de 32 × 32 pixels. Les 50 000 images d’entraînement sont séparées en 45 000 pour l’entraînement et 5 000 pour la validation, avec une graine aléatoire pour rester reproductible.</p></div><div class="block"><h2>Objectif</h2><p>Comprendre ce que chaque famille de modèles apporte : de l’image aplatie du MLP aux convolutions du CNN, puis au transfert d’un modèle pré-entraîné avec ResNet18.</p></div></div>
+        <h2>Modèles</h2><ul><li><b>MLP</b> : pixels aplatis en entrée, couches de 512 puis 128 neurones, dropout, 10 sorties.</li><li><b>CNN</b> : trois blocs de convolutions 3 × 3 avec ReLU et max-pooling, puis classification entièrement connectée avec dropout.</li><li><b>ResNet18</b> : poids ImageNet pré-entraînés, d’abord backbone gelé pour entraîner la tête linéaire, puis dégel de <code>layer4</code> pour le fine-tuning, avec data augmentation (recadrage aléatoire, retournement horizontal).</li></ul><h2>Méthode</h2><p>Un script d’entraînement et un script d’évaluation par modèle, avec sauvegarde automatique du meilleur checkpoint et évaluation de la perte et de l’accuracy sur les jeux de validation et de test. Les courbes d’apprentissage sont suivies dans TensorBoard.</p><h2>Résultats (lecture des courbes TensorBoard)</h2><ul><li>MLP : environ 52 % de précision en validation. Les pixels aplatis ne capturent pas la structure spatiale de l’image.</li><li>CNN : environ 75 % en validation, avec un écart train/validation qui signale un début de surapprentissage.</li><li>ResNet18 : environ 73 % en validation, avec des courbes train/validation proches, donc un modèle qui généralise bien.</li></ul><h2>Ce que j’en retiens</h2><p>Les convolutions apportent un gain net sur le MLP. Le transfer learning est robuste, mais les images 32 × 32 sont éloignées de celles d’ImageNet : la structure et la régularisation comptent autant que la taille du modèle.</p>
+        <h2>Code source</h2>
+        <p><a href="https://github.com/gregoiremrcr/apprentissage-supervis-" target="_blank" rel="noreferrer" style="color:#6fa6c9">https://github.com/gregoiremrcr/apprentissage-supervis- ↗</a></p>
+      </div>
+    </div>
+  </body>
+</html>
